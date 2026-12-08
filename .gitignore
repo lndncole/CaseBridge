@@ -1,0 +1,32 @@
+# Angular dependencies and generated files
+node_modules/
+.angular/
+dist/
+
+# .NET compiled files
+bin/
+obj/
+
+# Compiled Angular application
+backend/wwwroot/
+
+# Local database files
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Editor configuration
+.vscode/
+.idea/
+
+# macOS system files
+.DS_Store
+
+# Logs
+*.log
