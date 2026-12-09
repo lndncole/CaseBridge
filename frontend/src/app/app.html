@@ -223,15 +223,16 @@ tbody tr:hover {
             </tr>
         </thead>
         <tbody>
-            @for (caseRecord of cases(); track caseRecord.id) {
-                <tr>
-                    <td>{{ caseRecord.id }}</td>
-                    <td>{{ caseRecord.debtorName }}</td>
-                    <td>${{ caseRecord.outstandingBalance }}</td>
-                    <td>{{ caseRecord.status }}</td>
-                </tr>
-            }
-        </tbody>
+    @for (caseRecord of cases(); track caseRecord.id) {
+        
+        <tr>
+            <td>{{ caseRecord.id }}</td>
+            <td>{{ caseRecord.debtorName }}</td>
+            <td>${{ caseRecord.outstandingBalance }}</td>
+            <td>{{ caseRecord.status }}</td>
+        </tr>
+    }
+</tbody>
     </table>
 </main>
 

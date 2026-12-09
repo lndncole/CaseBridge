@@ -23,8 +23,8 @@ public class CaseRepository
             SELECT
                 Id,
                 DebtorName,
-                OriginalBalanceCents / 100,
-                AmountPaidCents / 100,
+                OriginalBalanceCents,
+                AmountPaidCents,
                 Status,
                 CreatedAt
             FROM Cases
