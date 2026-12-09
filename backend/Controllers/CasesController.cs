@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using backend.Models;
+using backend.Repositories;
 
 namespace backend.Controllers;
 
@@ -10,18 +11,31 @@ public class CasesController : ControllerBase
     [HttpGet]
     public IEnumerable<Case> Get()
     {
-        List<Case> cases = new List<Case>();
+        List<Case> cases = new();
 
         Case firstCase = new Case
         {
             Id = 1001,
             DebtorName = "James Wilson",
-            OriginalBalance = 5000.00m,
-            AmountPaid = 750.00m
+            OriginalBalanceCents = 5000,
+            AmountPaidCents = 750
         };
 
         cases.Add(firstCase);
 
         return cases;
     }
+
+    [HttpGet("getAllCases")]
+    public List<Case> GetAllCases()
+    {
+        CaseRepository repository = new CaseRepository(
+            "Data Source=casebridge.db;Mode=ReadWrite"
+        );
+
+        List<Case> cases = repository.GetAllCases();
+
+        return cases;
+    }
+    
 }

@@ -211,7 +211,7 @@ tbody tr:hover {
 <main>
     <h2>Case Records</h2>
 
-    <button>Load Cases</button>
+    <button (click)="loadCases()">Load Cases</button>
 
     <table>
         <thead>
@@ -223,6 +223,14 @@ tbody tr:hover {
             </tr>
         </thead>
         <tbody>
+            @for (caseRecord of cases(); track caseRecord.id) {
+                <tr>
+                    <td>{{ caseRecord.id }}</td>
+                    <td>{{ caseRecord.debtorName }}</td>
+                    <td>${{ caseRecord.outstandingBalance }}</td>
+                    <td>{{ caseRecord.status }}</td>
+                </tr>
+            }
         </tbody>
     </table>
 </main>

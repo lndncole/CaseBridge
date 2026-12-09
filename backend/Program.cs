@@ -1,7 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
 // Configure the server.
-builder.WebHost.UseUrls("http://localhost:5000");
+builder.WebHost.UseUrls("http://localhost:5050");
 
 // Register services.
 builder.Services.AddControllers();
