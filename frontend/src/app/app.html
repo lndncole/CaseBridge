@@ -211,7 +211,19 @@ tbody tr:hover {
 <main>
     <h2>Case Records</h2>
 
-    <button (click)="loadCases()">Load Cases</button>
+    <div class="filters">
+
+        <label>Minimum Balance</label>
+        <input type="number" #minBalance value="0">
+    
+        <label>Maximum Balance</label>
+        <input type="number" #maxBalance value="100000">
+    
+        <button (click)="loadCases(minBalance.value, maxBalance.value)">
+            Load Cases
+        </button>
+    
+    </div>
 
     <table>
         <thead>

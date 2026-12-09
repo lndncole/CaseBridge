@@ -33,4 +33,29 @@ public class CaseRepository
 
         return connection.Query<Case>(sql).ToList();
     }
+
+    public List<Case> GetCasesByBalance(
+        decimal minBalance,
+        decimal maxBalance
+    )
+    {
+        using var connection = new SqliteConnection(_connectionString);
+
+        connection.Open();
+
+        string sql = @"
+            SELECT *
+            FROM Cases
+            WHERE (OriginalBalanceCents - AmountPaidCents)
+                BETWEEN @MinBalanceCents AND @MaxBalanceCents
+            ORDER BY Id;
+        ";
+
+        var parameters = new {
+            MinBalanceCents = (long)(minBalance * 100),
+            MaxBalanceCents = (long)(maxBalance * 100)
+        };
+
+        return connection.Query<Case>(sql, parameters).ToList();
+    }
 }

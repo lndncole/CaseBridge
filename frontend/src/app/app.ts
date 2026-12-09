@@ -11,11 +11,17 @@ export class App {
 
   protected readonly cases = signal<any[]>([]);
 
-  public async loadCases(): Promise<void> {
-    const response = await fetch('/api/cases/getAllCases');
+  public async loadCases(
+      minBalance: string,
+      maxBalance: string
+  ): Promise<void> {
 
-    const cases = await response.json();
+      const response = await fetch(
+        `/api/cases/getCasesByBalance?minBalance=${minBalance}&maxBalance=${maxBalance}`
+      );
 
-    this.cases.set(cases);
-  } 
+      const cases = await response.json();
+
+      this.cases.set(cases);
+  }
 }

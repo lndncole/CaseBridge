@@ -37,5 +37,26 @@ public class CasesController : ControllerBase
 
         return cases;
     }
+
+    [HttpGet("getCasesByBalance")]
+    public List<Case> GetCasesByBalance(
+        decimal minBalance,
+        decimal maxBalance
+    )
+    {
+        CaseRepository repository = new CaseRepository(
+            "Data Source=casebridge.db;Mode=ReadWrite"
+        );
+
+        List<Case> cases = repository.GetCasesByBalance(
+            minBalance,
+            maxBalance
+        );
+
+        // Console.WriteLine(minBalance);
+
+
+        return cases;
+    }
     
 }
