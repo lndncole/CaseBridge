@@ -8,23 +8,6 @@ namespace backend.Controllers;
 [Route("api/[controller]")]
 public class CasesController : ControllerBase
 {
-    [HttpGet]
-    public IEnumerable<Case> Get()
-    {
-        List<Case> cases = new();
-
-        Case firstCase = new Case
-        {
-            Id = 1001,
-            DebtorName = "James Wilson",
-            OriginalBalanceCents = 5000,
-            AmountPaidCents = 750
-        };
-
-        cases.Add(firstCase);
-
-        return cases;
-    }
 
     [HttpGet("getAllCases")]
     public List<Case> GetAllCases()
